@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Pétungan Jawa" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0f3d28" />
-  <meta name="description" content="Aplikasi Pétungan Jawa & Primbon Agung 100% Offline: Weton, Neptu, Wuku, Paringkelan, Pancasuda, Aksara Jawa KAJ I 2021, Pawiwahan, Haul, dan Katuranggan." />
+  <meta name="description" content="Aplikasi Pétungan Jawa Sultan Agungan& Primbon: Weton, Neptu, Wuku, Paringkelan, Pancasuda, Aksara Jawa KAJ I 2021, Pawiwahan, Haul, dan Katuranggan." />
   <title>Pétungan Jawa &amp; Primbon Agung</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f3d28'/%3E%3Crect x='10' y='10' width='160' height='160' rx='28' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23f3d36b' stroke-width='4'/%3E%3Cpolygon points='90,26 105,75 154,90 105,105 90,154 75,105 26,90 75,75' fill='%23d4af37'/%3E%3Ccircle cx='90' cy='90' r='14' fill='%237b241c' stroke='%23fdfbf5' stroke-width='3'/%3E%3C/svg%3E" />
   <style>
@@ -237,8 +237,10 @@
     body.view-mobile .main-wrap { padding: 12px 12px 96px; }
     body.view-mobile .grid-2,
     body.view-mobile .grid-3,
+    body.view-mobile .grid-4,
     body.view-mobile .katuranggan-layout { grid-template-columns: 1fr; gap: 10px; }
-    body.view-mobile .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    body.view-mobile .field-group,
+    body.view-mobile .input-ctrl { min-width: 0; max-width: 100%; width: 100%; }
     body.view-mobile .action-bar-section { flex-direction: column; }
     body.view-mobile .action-bar-section button { width: 100%; }
     body.view-mobile .footer-note { padding-bottom: 96px; }
@@ -417,6 +419,8 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .field-label {
@@ -429,6 +433,9 @@
 
     .input-ctrl {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
       padding: 10px 12px;
       min-height: 44px;
       border-radius: var(--radius-sm);
@@ -436,6 +443,8 @@
       background: var(--ivory-panel);
       color: var(--ink-main);
       font-size: 14px;
+      -webkit-appearance: none;
+      appearance: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
@@ -910,8 +919,16 @@
       }
 
       .grid-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 10px;
+      }
+
+      .input-ctrl {
+        font-size: 16px; /* Mencegah auto-zoom Safari iOS */
+        padding: 10px 12px;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .input-ctrl {
@@ -949,21 +966,21 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
       }
-
-      .sub-tabs {
-        flex-direction: column;
+      .grid-2, .grid-3, .grid-4, .katuranggan-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
 
-      .sub-tab-btn {
-        width: 100%;
-        text-align: center;
+      .field-group {
+        min-width: 0;
+        max-width: 100%;
       }
 
-      .action-bar-section {
-        flex-direction: column;
-      }
-
-      .action-bar-section button {
+      .input-ctrl {
+        font-size: 16px; /* Mencegah auto-zoom Safari iOS & nyaman di Android Chrome */
+        padding: 10px 12px;
+        min-width: 0;
+        max-width: 100%;
         width: 100%;
       }
 
@@ -1096,7 +1113,7 @@
       <div class="header-actions sans">
         <div class="offline-badge">
           <span class="dot-live"></span>
-          <span>Mas Lurah Dwija Prasetya Prasaja</span>
+          <span>Setya Amrih Prasaja</span>
         </div>
         <div class="device-switch" role="group" aria-label="Pilih Tampilan Perangkat">
           <button type="button" class="dev-btn active" data-mode="auto" onclick="setDeviceView('auto')" title="Deteksi otomatis sesuai perangkat">Auto</button>
