@@ -177,6 +177,81 @@
     }
 
     /* ==========================================================================
+       PEMILIH MODE TAMPILAN PERANGKAT (AUTO / DESKTOP / HP)
+       ========================================================================== */
+    .device-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(11, 46, 30, 0.78);
+      border: 1px solid var(--prada-gold);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .dev-btn {
+      background: transparent;
+      border: none;
+      color: #dce8e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dev-btn.active {
+      background: linear-gradient(135deg, var(--prada-gold-bright), var(--prada-gold));
+      color: var(--keraton-green-deep);
+    }
+
+    /* Paksa Mode HP di Layar Desktop (Pratinjau / Pilihan Manual) */
+    body.view-mobile {
+      max-width: 440px;
+      margin: 0 auto;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+      border-left: 1px solid var(--border-gold);
+      border-right: 1px solid var(--border-gold);
+      min-height: 100vh;
+    }
+
+    body.view-mobile .header-inner { padding: 12px 14px; gap: 10px; }
+    body.view-mobile .header-actions { width: 100%; justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(201, 162, 39, 0.25); }
+    body.view-mobile .nav-bar-wrap { display: none; }
+    body.view-mobile .mobile-bottom-nav {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(11, 46, 30, 0.97);
+      border-top: 2px solid var(--prada-gold);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 60;
+      justify-content: space-around;
+      gap: 2px;
+    }
+    body.view-mobile .main-wrap { padding: 12px 12px 96px; }
+    body.view-mobile .grid-2,
+    body.view-mobile .grid-3,
+    body.view-mobile .katuranggan-layout { grid-template-columns: 1fr; gap: 10px; }
+    body.view-mobile .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    body.view-mobile .action-bar-section { flex-direction: column; }
+    body.view-mobile .action-bar-section button { width: 100%; }
+    body.view-mobile .footer-note { padding-bottom: 96px; }
+
+    /* Paksa Mode Desktop di Layar HP */
+    body.view-desktop .nav-bar-wrap { display: block !important; }
+    body.view-desktop .mobile-bottom-nav { display: none !important; }
+    body.view-desktop .main-wrap { padding: 22px 16px 48px !important; }
+    body.view-desktop .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    body.view-desktop .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    body.view-desktop .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+    /* ==========================================================================
        NAVIGASI TAB DESKTOP & BOTTOM BAR MOBILE
        ========================================================================== */
     .nav-bar-wrap {
@@ -1023,6 +1098,11 @@
           <span class="dot-live"></span>
           <span>Mas Lurah Dwija Prasetya Prasaja</span>
         </div>
+        <div class="device-switch" role="group" aria-label="Pilih Tampilan Perangkat">
+          <button type="button" class="dev-btn active" data-mode="auto" onclick="setDeviceView('auto')" title="Deteksi otomatis sesuai perangkat">Auto</button>
+          <button type="button" class="dev-btn" data-mode="desktop" onclick="setDeviceView('desktop')" title="Tampilan Laptop / Desktop">Desktop</button>
+          <button type="button" class="dev-btn" data-mode="mobile" onclick="setDeviceView('mobile')" title="Tampilan Ponsel / HP">HP</button>
+        </div>
         <button type="button" class="btn-download-app" onclick="downloadSelfApp()" title="Simpan seluruh aplikasi ini menjadi file HTML offline di perangkat Anda">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Unduh Aplikasi (.html)</span>
@@ -1072,20 +1152,22 @@
         <div class="grid-4 sans">
           <div class="field-group">
             <label class="field-label" for="weton-person-name">Nama Lengkap (Opsional)</label>
-            <input type="text" id="weton-person-name" class="input-ctrl" value="Wong Sayuk Prasaja" oninput="syncNameFromWeton()" />
+            <input type="text" id="weton-person-name" class="input-ctrl" value="" placeholder="Tulis nama lengkap..." oninput="syncNameFromWeton()" />
           </div>
           <div class="field-group">
             <label class="field-label" for="weton-date">Tanggal Kelahiran</label>
-            <input type="date" id="weton-date" class="input-ctrl" value="1999-09-19" onchange="calcWeton()" />
+            <input type="date" id="weton-date" class="input-ctrl" value="" onchange="calcWeton()" />
           </div>
           <div class="field-group">
             <label class="field-label" for="weton-time">Jam Kelahiran (WIB)</label>
-            <input type="time" id="weton-time" class="input-ctrl" value="08:00" onchange="calcWeton()" />
+            <input type="time" id="weton-time" class="input-ctrl" value="" onchange="calcWeton()" />
           </div>
           <div class="field-group">
             <label class="field-label" for="weton-rule">Paugeran Pergantian Hari</label>
             <select id="weton-rule" class="input-ctrl" onchange="calcWeton()">
               <option value="wiwit" selected>12:01 WIB (Tengah Hari Jawa)</option>
+              <option value="ashar">15:30 WIB (Ashar Hari Jawa)</option>
+              <option value="maghrib">18:00 WIB (Maghrib / Hijriyah-Jawa)</option>
               <option value="masehi">00:01 WIB (Tengah Malam Masehi)</option>
             </select>
           </div>
@@ -1143,6 +1225,18 @@
           </div>
           <div class="grid-2" id="res-pancasuda-container"></div>
           <div class="notice-box sans" id="res-wanci-detail" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- PRANATAMANGSA (MANGSA 1 - 12, CANDRA & RELEVANSI PERTANIAN) -->
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="card-title">Pranatamangsa (Candraning Mangsa &amp; Pertanian)</h3>
+            <div class="no-print sans" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <label for="browse-mangsa-select" style="font-size:12px; font-weight:700; color:var(--soga-red);">Telusuri 12 Mangsa:</label>
+              <select id="browse-mangsa-select" class="input-ctrl" style="min-height:36px; padding:4px 8px; font-size:12.5px;" onchange="previewCatalogMangsa()"></select>
+            </div>
+          </div>
+          <div id="res-pranatamangsa-detail"></div>
         </div>
 
         <!-- RINCIAN WATAK WETON (35 WETON) -->
@@ -1339,6 +1433,8 @@
             <label class="field-label" for="nikah-rule">Paugeran Pergantian Hari</label>
             <select id="nikah-rule" class="input-ctrl" onchange="calcNikah()">
               <option value="wiwit" selected>Wiwit 12:01 WIB (Tengah Hari)</option>
+              <option value="ashar">Ashar 15:30 WIB (Hari Jawa)</option>
+              <option value="maghrib">Maghrib 18:00 WIB (Hijriyah-Jawa)</option>
               <option value="masehi">Standar 00:01 WIB (Masehi)</option>
             </select>
           </div>
@@ -1416,6 +1512,8 @@
             <label class="field-label" for="haul-rule">Paugeran Pergantian Hari</label>
             <select id="haul-rule" class="input-ctrl" onchange="calcHaul()">
               <option value="wiwit" selected>12:01 WIB (Tahun Jawa)</option>
+              <option value="ashar">15:30 WIB (Ashar Hari Jawa)</option>
+              <option value="maghrib">18:00 WIB (Maghrib / Hijriyah-Jawa)</option>
               <option value="masehi">00:01 WIB (Masehi)</option>
             </select>
           </div>
@@ -1668,7 +1766,8 @@
     function getEffectiveDayNumber(isoDate, timeStr, rule) {
       const { y, m, d } = parseDateParts(isoDate);
       const baseDay = toDayNumber(y, m, d);
-      const [hh, mm] = (timeStr || '08:00').split(':').map(Number);
+      const safeTime = (timeStr && timeStr.includes(':')) ? timeStr : '08:00';
+      const [hh, mm] = safeTime.split(':').map(n => Number(n) || 0);
       const totalMinutes = (hh * 60) + mm;
       let shifted = false;
       let shiftReason = '';
@@ -1676,7 +1775,19 @@
       if (rule === 'wiwit') {
         if (totalMinutes >= (12 * 60 + 1)) {
           shifted = true;
-          shiftReason = `Jam ${timeStr} WIB sudah melewati batas Wiwit (12:01 WIB), sehingga menurut paugeran kalender Jawa hari sudah berganti maju +1 hari.`;
+          shiftReason = `Jam ${safeTime} WIB sudah melewati batas Wiwit (12:01 WIB), sehingga menurut paugeran kalender Jawa hari sudah berganti maju +1 hari.`;
+          return { dayNum: baseDay + 1, baseDay, shifted, shiftReason, hh, mm };
+        }
+      } else if (rule === 'ashar') {
+        if (totalMinutes >= (15 * 60 + 30)) {
+          shifted = true;
+          shiftReason = `Jam ${safeTime} WIB sudah memasuki batas Ashar (15:30 WIB), sehingga menurut paugeran hari Jawa sudah berganti maju +1 hari.`;
+          return { dayNum: baseDay + 1, baseDay, shifted, shiftReason, hh, mm };
+        }
+      } else if (rule === 'maghrib') {
+        if (totalMinutes >= (18 * 60)) {
+          shifted = true;
+          shiftReason = `Jam ${safeTime} WIB sudah memasuki batas Maghrib (18:00 WIB), sehingga menurut paugeran Hijriyah-Jawa hari sudah berganti maju +1 hari.`;
           return { dayNum: baseDay + 1, baseDay, shifted, shiftReason, hh, mm };
         }
       } else {
@@ -1855,6 +1966,166 @@
       'Dukut':         { dewa: 'Bathara Sakri', kayu: 'Pandan', manuk: 'Ayam Alas', gedhong: 'Di kanan', watak: 'Menarik penampilannya, cermat, tegas, dan selalu menjaga kehormatan keluarga.', candra: 'Pandan wangi ing pinggir telaga.', pantangan: 'Hati-hati dalam memilih pasangan usaha.' },
       'Watugunung':    { dewa: 'Bathara Antaboga & Dewi Sinta', kayu: 'Wijayakusuma', manuk: 'Gogik', gedhong: 'Di belakang', watak: 'Sangat cerdas, mencintai ilmu pengetahuan dan seni, berjiwa spiritual dalam, namun mudah gelisah.', candra: 'Watu agung ing pucuking gunung.', pantangan: 'Perbanyak tirakat, sedekah, dan bersyukur atas nikmat.' }
     };
+
+    const PRANATAMANGSA_12 = [
+      {
+        id: 1, name: 'Kasa', range: '22 Juni – 1 Agustus', days: 41,
+        sm: 6, sd: 22, em: 8, ed: 1,
+        candra: 'Sotya murca ing embanan',
+        maknaCandra: 'Permata jatuh dari ikatannya; daun-daun mulai berguguran tertiup angin kemarau.',
+        alam: 'Awal musim kemarau (*ketiga*), udara mulai kering dan siang hari terasa terik.',
+        pertanian: 'Waktunya menanam palawija (kedelai, jagung, kacang tanah, ketela) di sawah tadah hujan serta membakar sisa jerami untuk pupuk abu.',
+        watak: 'Mandiri, tahan uji, tegas memegang prinsip, dan pandai bertahan dalam kondisi serba terbatas.'
+      },
+      {
+        id: 2, name: 'Karo', range: '2 Agustus – 24 Agustus', days: 23,
+        sm: 8, sd: 2, em: 8, ed: 24,
+        candra: 'Bantala rengka',
+        maknaCandra: 'Tanah mulai retak-retak akibat panas kemarau.',
+        alam: 'Puncak awal kekeringan; pohon randu, mangga, dan tanaman keras mulai berbunga.',
+        pertanian: 'Perawatan tanaman palawija dengan pengairan hemat (*nglebi* secukupnya) serta mulai menyiapkan saluran air menjelang pergantian musim.',
+        watak: 'Jujur, kuat pendirian, pekerja keras, namun bicaranya terkadang apa adanya.'
+      },
+      {
+        id: 3, name: 'Katelu', range: '25 Agustus – 17 September', days: 24,
+        sm: 8, sd: 25, em: 9, ed: 17,
+        candra: 'Suta manut ing bapa',
+        maknaCandra: 'Anak menurut kepada ayahnya; tanaman merambat mengikuti lanjaran/penyangga.',
+        alam: 'Angin kemarau berembus stabil, suhu malam mulai sejuk dan bunga-bunga mulai menjadi pentil buah.',
+        pertanian: 'Waktu panen palawija tahap awal (jagung, kacang, umbi-umbian) dan pembersihan lahan sawah dari gulma.',
+        watak: 'Berbakti pada orang tua, penurut dalam kebaikan, tekun, dan mudah diarahkan.'
+      },
+      {
+        id: 4, name: 'Kapat', range: '18 September – 12 Oktober', days: 25,
+        sm: 9, sd: 18, em: 10, ed: 12,
+        candra: 'Waspa kumembeng jroning kalbu',
+        maknaCandra: 'Air mata menggenang di dalam hati; sumber mata air mulai menyusut.',
+        alam: 'Puncak musim kemarau, sumur-sumur mulai mengering, angin kencang bertiup dari arah tenggara.',
+        pertanian: 'Sawah umumnya diistirahatkan (*bero*), petani memperbaiki pematang sawah, mengeringkan cangkul/alat bajak, dan menyiapkan benih padi.',
+        watak: 'Perasa, sabar, pandai menyimpan rahasia, dan memiliki kepekaan batin yang halus.'
+      },
+      {
+        id: 5, name: 'Kalima', range: '13 Oktober – 8 November', days: 27,
+        sm: 10, sd: 13, em: 11, ed: 8,
+        candra: 'Pancuran mas sumawur ing jagad',
+        maknaCandra: 'Pancuran emas menyirami jagad; hujan pertama turun membawa berkah kesuburan.',
+        alam: 'Awal musim hujan (*labuh*); pohon asam dan rumput mulai bersemi hijau kembali.',
+        pertanian: 'Saatnya mulai membajak sawah (*ngluku/nggaru*), memperbaiki saluran irigasi, dan menebar benih padi di persemaian (*ndhedher*).',
+        watak: 'Pemurah, membawa kesejukan bagi lingkungan, optimis, dan murah rezeki.'
+      },
+      {
+        id: 6, name: 'Kanem', range: '9 November – 21 Desember', days: 43,
+        sm: 11, sd: 9, em: 12, ed: 21,
+        candra: 'Rasa mulya kasucian',
+        maknaCandra: 'Rasa mulia yang suci; buah-buahan hutan dan kebun mulai masak manis.',
+        alam: 'Curah hujan semakin teratur; buah durian, rambutan, manggis, dan duku mulai ranum.',
+        pertanian: 'Puncak pengolahan tanah dan mulai musim tanam padi serentak (*tandur*). Petani menjaga kecukupan air di petak sawah.',
+        watak: 'Berbudi luhur, menyukai kedamaian, tulus menolong, dan berwibawa alami.'
+      },
+      {
+        id: 7, name: 'Kapitu', range: '22 Desember – 2 Februari', days: 43,
+        sm: 12, sd: 22, em: 2, ed: 2,
+        candra: 'Wisa kentar ing maruta',
+        maknaCandra: 'Racun terbawa oleh angin; udara lembap dan banyak bibit penyakit.',
+        alam: 'Puncak musim hujan (*rendheng*), sering terjadi banjir dan angin kencang.',
+        pertanian: 'Perawatan padi muda (*matun* / penyiangan gulma), pemupukan awal, serta kewaspadaan terhadap hama wereng dan penyakit jamur akibat kelembapan tinggi.',
+        watak: 'Tangguh menghadapi cobaan, waspada, berjiwa pelindung, dan ulet.'
+      },
+      {
+        id: 8, name: 'Kawolu', range: '3 Februari – 28/29 Februari', days: 26,
+        sm: 2, sd: 3, em: 2, ed: 29,
+        candra: 'Anjrah jroning kayun',
+        maknaCandra: 'Merata di dalam kehendak; alam tampak subur dan penuh kehidupan.',
+        alam: 'Hujan mulai berkurang perlahan, kucing musim kawin, ulat-ulat bermunculan.',
+        pertanian: 'Padi mulai menghijau subur dan beranak banyak; petani menjaga kestabilan air serta mengendalikan hama ulat dan tikus.',
+        watak: 'Penuh semangat, kreatif, pandai bergaul, dan berhati lapang.'
+      },
+      {
+        id: 9, name: 'Kasanga', range: '1 Maret – 25 Maret', days: 25,
+        sm: 3, sd: 1, em: 3, ed: 25,
+        candra: 'Wedharing wacana mulya',
+        maknaCandra: 'Terucapnya sabda mulia; suara jangkrik, garengpung, dan burung ramai bersahutan.',
+        alam: 'Bunga-bunga bermekaran harum, hujan mulai jarang dan cuaca cerah berawan.',
+        pertanian: 'Padi mulai bunting (*meteng*) dan mengeluarkan malai; petani menjaga sawah dari gangguan burung serta memastikan pasokan air tidak terputus.',
+        watak: 'Pandai berbicara, santun, berwawasan luas, dan ucapannya sering dipercaya orang.'
+      },
+      {
+        id: 10, name: 'Kasepuluh (Desta)', range: '26 Maret – 18 April', days: 24,
+        sm: 3, sd: 26, em: 4, ed: 18,
+        candra: 'Gedhong mineb jroning kalbu',
+        maknaCandra: 'Gudang tertutup di dalam kalbu; hewan-hewan mulai bunting dan mengerami telur.',
+        alam: 'Masa peralihan (*mareng*), hujan tinggal rintik-rintik dan angin mulai sejuk.',
+        pertanian: 'Padi mulai menguning merata; petani mengurangi genangan air (*ngeringake sawah*) dan bersiap menyambut panen raya.',
+        watak: 'Cermat menyimpan harta/ilmu, tenang, bijaksana, dan tidak suka pamer.'
+      },
+      {
+        id: 11, name: 'Dhesta', range: '19 April – 11 Mei', days: 23,
+        sm: 4, sd: 19, em: 5, ed: 11,
+        candra: 'Sotya sinarawedi',
+        maknaCandra: 'Permata yang digosok/diasah; hasil jerih payah mulai bersinar dan dipetik.',
+        alam: 'Udara siang hangat cerah, burung-burung menyuapi anak-anaknya.',
+        pertanian: 'Masa **Panen Raya** padi; petani memotong, merontokkan, dan menjemur gabah serta melaksanakan tradisi syukuran panen (*wiwitan / bersih desa*).',
+        watak: 'Pekerja keras, menghargai proses, dermawan, dan pandai bersyukur.'
+      },
+      {
+        id: 12, name: 'Saddha', range: '12 Mei – 21 Juni', days: 41,
+        sm: 5, sd: 12, em: 6, ed: 21,
+        candra: 'Tirta sah saking sasana',
+        maknaCandra: 'Air meninggalkan tempatnya; embun dan air permukaan mulai mengering.',
+        alam: 'Memasuki awal kemarau, udara malam sangat dingin (*bedhidhing*), dan pagi hari sering berkabut.',
+        pertanian: 'Selesai panen padi dan mulai penjemuran hasil bumi; petani menanam palawija musim kedua atau sayur-mayur dataran rendah.',
+        watak: 'Tenang, sederhana, tahan banting, serta cocok menjadi penasihat keluarga.'
+      }
+    ];
+
+    function getPranatamangsaByDate(m, d) {
+      const md = m * 100 + d;
+      if (md >= 622 && md <= 801) return PRANATAMANGSA_12[0];
+      if (md >= 802 && md <= 824) return PRANATAMANGSA_12[1];
+      if (md >= 825 && md <= 917) return PRANATAMANGSA_12[2];
+      if (md >= 918 && md <= 1012) return PRANATAMANGSA_12[3];
+      if (md >= 1013 && md <= 1108) return PRANATAMANGSA_12[4];
+      if (md >= 1109 && md <= 1221) return PRANATAMANGSA_12[5];
+      if (md >= 1222 || md <= 202) return PRANATAMANGSA_12[6];
+      if (md >= 203 && md <= 229) return PRANATAMANGSA_12[7];
+      if (md >= 301 && md <= 325) return PRANATAMANGSA_12[8];
+      if (md >= 326 && md <= 418) return PRANATAMANGSA_12[9];
+      if (md >= 419 && md <= 511) return PRANATAMANGSA_12[10];
+      return PRANATAMANGSA_12[11];
+    }
+
+    function renderPranatamangsaCard(mangsaObj) {
+      if (!mangsaObj) return;
+      const el = document.getElementById('res-pranatamangsa-detail');
+      if (!el) return;
+      el.innerHTML = `
+        <div class="grid-3 sans" style="margin-bottom:12px;">
+          <div class="stat-box">
+            <div class="stat-label">Mangsa Ke-${mangsaObj.id}</div>
+            <div class="stat-value" style="color:var(--keraton-green);">Mangsa ${mangsaObj.name}</div>
+            <div class="stat-sub">${mangsaObj.range} (${mangsaObj.days} hari)</div>
+          </div>
+          <div class="stat-box" style="grid-column: span 2; text-align:left;">
+            <div class="stat-label">Candraning Mangsa</div>
+            <div class="stat-value" style="font-size:1.05rem; color:var(--soga-red); font-style:italic;">"${mangsaObj.candra}"</div>
+            <div class="stat-sub">${mangsaObj.maknaCandra}</div>
+          </div>
+        </div>
+        <div class="sans" style="font-size:13.5px; line-height:1.6;">
+          <p style="margin:0 0 8px;"><strong>Ciri Alam:</strong> ${mangsaObj.alam}</p>
+          <div class="notice-box" style="margin-top:0; margin-bottom:8px;">
+            <strong>Relevansi untuk Pertanian:</strong> ${mangsaObj.pertanian}
+          </div>
+          <p style="margin:0;"><strong>Watak Kelahiran Mangsa ${mangsaObj.name}:</strong> ${mangsaObj.watak}</p>
+        </div>
+      `;
+    }
+
+    function previewCatalogMangsa() {
+      const id = Number(document.getElementById('browse-mangsa-select').value);
+      const mObj = PRANATAMANGSA_12.find(x => x.id === id);
+      if (mObj) renderPranatamangsaCard(mObj);
+    }
 
     /* ========================================================================
        3. MESIN AKSARA JAWA SIMPLIFIED KAJ I 2021 (SCRIPTIO CONTINUA) + KAMUS 72 NAMA
@@ -2365,7 +2636,35 @@
       const ruleVal = document.getElementById('weton-rule').value;
       const personName = document.getElementById('weton-person-name').value.trim();
 
-      if (!dateVal) return;
+      if (!dateVal) {
+        document.getElementById('res-weton-person-badge').textContent = personName
+          ? `HASIL PÉTUNGAN WETON: ${personName.toUpperCase()}`
+          : 'HASIL PÉTUNGAN WETON KELAHIRAN';
+        document.getElementById('res-weton-main').textContent = '—';
+        document.getElementById('res-weton-masehi').textContent = 'Silakan pilih tanggal & jam kelahiran terlebih dahulu';
+        document.getElementById('res-weton-jawa-date').textContent = '—';
+        document.getElementById('res-neptu-total').textContent = '—';
+        document.getElementById('res-neptu-breakdown').textContent = 'Menunggu input tanggal';
+        document.getElementById('res-wiwit-notice').style.display = 'none';
+        document.getElementById('res-saptawara').textContent = '—';
+        document.getElementById('res-saptawara-sub').textContent = '—';
+        document.getElementById('res-pancawara').textContent = '—';
+        document.getElementById('res-pancawara-sub').textContent = '—';
+        document.getElementById('res-wuku').textContent = '—';
+        document.getElementById('res-wuku-sub').textContent = '—';
+        document.getElementById('res-paringkelan').textContent = '—';
+        document.getElementById('res-wanci-sub').textContent = '—';
+        document.getElementById('res-pancasuda-container').innerHTML = `
+          <div class="stat-box" style="text-align:left; grid-column: 1 / -1;">
+            <div class="stat-sub sans">Pilih <strong>Tanggal Kelahiran</strong> di atas untuk melihat rincian Pancasuda dan Wanci.</div>
+          </div>
+        `;
+        document.getElementById('res-wanci-detail').innerHTML = 'Menunggu input jam kelahiran (WIB).';
+        previewCatalogMangsa();
+        previewCatalogWeton();
+        previewCatalogWuku();
+        return;
+      }
 
       const eff = getEffectiveDayNumber(dateVal, timeVal, ruleVal);
       const jCal = calculateJavaneseDateFromDayNum(eff.dayNum);
@@ -2431,6 +2730,11 @@
       const wukuSel = document.getElementById('browse-wuku-select');
       if (wukuSel) wukuSel.value = jCal.wuku;
       renderWatakWukuCard(jCal.wuku);
+
+      const mangsaObj = getPranatamangsaByDate(jCal.mParts.m, jCal.mParts.d);
+      const mangsaSel = document.getElementById('browse-mangsa-select');
+      if (mangsaSel && mangsaObj) mangsaSel.value = mangsaObj.id;
+      renderPranatamangsaCard(mangsaObj);
     }
 
     function renderWatakWetonCard(wetonStr) {
@@ -2569,14 +2873,30 @@
       const wetonDate = document.getElementById('weton-date').value;
       const wetonTime = document.getElementById('weton-time').value;
       const wetonRule = document.getElementById('weton-rule').value;
-      const effWeton = getEffectiveDayNumber(wetonDate, wetonTime, wetonRule);
-      const jWeton = calculateJavaneseDateFromDayNum(effWeton.dayNum);
-      const gabunganAgung = neptuNama + jWeton.neptu;
+      let gabungCardHtml = `
+        <div class="stat-box" style="text-align:left;">
+          <div class="stat-label sans">Gabungan Nama + Weton</div>
+          <div class="stat-value" style="font-size:1.05rem;">—</div>
+          <div class="stat-sub sans">Pilih <strong>Tanggal Kelahiran</strong> di Tab 1 untuk menghitung gabungan nama + weton.</div>
+        </div>
+      `;
+      if (wetonDate) {
+        const effWeton = getEffectiveDayNumber(wetonDate, wetonTime, wetonRule);
+        const jWeton = calculateJavaneseDateFromDayNum(effWeton.dayNum);
+        const gabunganAgung = neptuNama + jWeton.neptu;
+        const sisa7Gab = gabunganAgung % 7;
+        const ps7Gab = PANCASUDA_7.find(p => p.rem === sisa7Gab);
+        gabungCardHtml = `
+        <div class="stat-box" style="text-align:left;">
+          <div class="stat-label sans">Gabungan Nama + Weton (${jWeton.wetonStr})</div>
+          <div class="stat-value">${neptuNama} + ${jWeton.neptu} = ${gabunganAgung}</div>
+          <div class="stat-sub sans">Pancasuda Gabungan: <strong>${ps7Gab.name}</strong> — ${ps7Gab.desc}</div>
+        </div>
+        `;
+      }
 
       const sisa5Nama = neptuNama % 5;
       const ps5Nama = PANCASUDA_5.find(p => p.rem === sisa5Nama);
-      const sisa7Gab = gabunganAgung % 7;
-      const ps7Gab = PANCASUDA_7.find(p => p.rem === sisa7Gab);
 
       document.getElementById('res-nama-petung-cards').innerHTML = `
         <div class="stat-box" style="text-align:left;">
@@ -2584,11 +2904,7 @@
           <div class="stat-value">${ps5Nama.name}</div>
           <div class="stat-sub sans">${ps5Nama.desc}</div>
         </div>
-        <div class="stat-box" style="text-align:left;">
-          <div class="stat-label sans">Gabungan Nama + Weton (${jWeton.wetonStr})</div>
-          <div class="stat-value">${neptuNama} + ${jWeton.neptu} = ${gabunganAgung}</div>
-          <div class="stat-sub sans">Pancasuda Gabungan: <strong>${ps7Gab.name}</strong> — ${ps7Gab.desc}</div>
-        </div>
+        ${gabungCardHtml}
         <div class="stat-box" style="text-align:left;">
           <div class="stat-label sans">Keterangan Tata Tulis</div>
           <div class="stat-value" style="font-size:1.05rem;">${styleMode === 'spaced' ? 'Spasi Modern' : 'Scriptio Continua'}</div>
@@ -2972,26 +3288,86 @@
       if (wukuSel) {
         wukuSel.innerHTML = WUKU_30.map((wk, idx) => `<option value="${wk}">${idx + 1}. ${wk}</option>`).join('');
       }
+      const mangsaSel = document.getElementById('browse-mangsa-select');
+      if (mangsaSel) {
+        mangsaSel.innerHTML = PRANATAMANGSA_12.map(m => `<option value="${m.id}">${m.id}. ${m.name} (${m.range})</option>`).join('');
+      }
     }
 
     function initOfflinePWA() {
       try {
         if (window.location.protocol.startsWith('http')) {
+          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f3d28'/%3E%3Crect x='10' y='10' width='160' height='160' rx='28' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Cpolygon points='90,26 105,75 154,90 105,105 90,154 75,105 26,90 75,75' fill='%23d4af37'/%3E%3C/svg%3E";
           const manifest = {
             name: 'Pétungan Jawa & Primbon Agung',
             short_name: 'Pétungan Jawa',
-            start_url: '.',
+            start_url: './',
+            scope: './',
             display: 'standalone',
             background_color: '#f6f1e3',
-            theme_color: '#0b2e1e'
+            theme_color: '#0b2e1e',
+            icons: [
+              { src: iconSvg, sizes: '180x180', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
           };
           const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
           const mLink = document.createElement('link');
           mLink.rel = 'manifest';
           mLink.href = URL.createObjectURL(mBlob);
           document.head.appendChild(mLink);
+
+          // Service Worker sederhana untuk dukungan offline penuh di GitHub Pages (HTTPS)
+          if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+            const swCode = `
+              const CACHE = 'petungan-jawa-v1';
+              self.addEventListener('install', e => {
+                e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+                self.skipWaiting();
+              });
+              self.addEventListener('fetch', e => {
+                e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          }
         }
       } catch (e) {}
+    }
+
+    function detectIsMobileDevice() {
+      const ua = navigator.userAgent || '';
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || window.innerWidth <= 768;
+    }
+
+    function setDeviceView(mode) {
+      document.body.classList.remove('view-mobile', 'view-desktop');
+      document.querySelectorAll('.dev-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+      });
+
+      if (mode === 'mobile') {
+        document.body.classList.add('view-mobile');
+      } else if (mode === 'desktop') {
+        document.body.classList.add('view-desktop');
+      } else {
+        // Mode Auto: sesuaikan otomatis dengan perangkat
+        if (detectIsMobileDevice() && window.innerWidth > 768) {
+          document.body.classList.add('view-mobile');
+        }
+      }
+
+      try {
+        localStorage.setItem('petungan_jawa_device_view', mode);
+      } catch (e) {}
+    }
+
+    function initDeviceView() {
+      let saved = 'auto';
+      try {
+        saved = localStorage.getItem('petungan_jawa_device_view') || 'auto';
+      } catch (e) {}
+      setDeviceView(saved);
     }
 
     window.onload = function () {
@@ -3004,6 +3380,7 @@
       calcHaul();
       renderMoleList();
       renderWanitaList();
+      initDeviceView();
       initOfflinePWA();
     };
   </script>
