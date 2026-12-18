@@ -1373,16 +1373,16 @@
             <div style="font-weight:800; color:var(--keraton-green); margin-bottom:10px; font-size:13.5px;">Calon Mempelai Pria</div>
             <div class="field-group" style="margin-bottom:8px;">
               <label class="field-label" for="nikah-pria-nama">Nama Calon Pria</label>
-              <input type="text" id="nikah-pria-nama" class="input-ctrl" value="Raden Mas Suryadi" onchange="calcNikah()" />
+              <input type="text" id="nikah-pria-nama" class="input-ctrl" value="" placeholder="Tulis nama calon pria..." onchange="calcNikah()" />
             </div>
             <div class="grid-2">
               <div class="field-group">
                 <label class="field-label" for="nikah-pria-date">Tanggal Lahir Pria</label>
-                <input type="date" id="nikah-pria-date" class="input-ctrl" value="1995-05-14" onchange="calcNikah()" />
+                <input type="date" id="nikah-pria-date" class="input-ctrl" value="" onchange="calcNikah()" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="nikah-pria-time">Jam Lahir</label>
-                <input type="time" id="nikah-pria-time" class="input-ctrl" value="07:30" onchange="calcNikah()" />
+                <input type="time" id="nikah-pria-time" class="input-ctrl" value="" onchange="calcNikah()" />
               </div>
             </div>
           </div>
@@ -1392,16 +1392,16 @@
             <div style="font-weight:800; color:var(--soga-red); margin-bottom:10px; font-size:13.5px;">Calon Mempelai Wanita</div>
             <div class="field-group" style="margin-bottom:8px;">
               <label class="field-label" for="nikah-wanita-nama">Nama Calon Wanita</label>
-              <input type="text" id="nikah-wanita-nama" class="input-ctrl" value="Endah Lestari" onchange="calcNikah()" />
+              <input type="text" id="nikah-wanita-nama" class="input-ctrl" value="" placeholder="Tulis nama calon wanita..." onchange="calcNikah()" />
             </div>
             <div class="grid-2">
               <div class="field-group">
                 <label class="field-label" for="nikah-wanita-date">Tanggal Lahir Wanita</label>
-                <input type="date" id="nikah-wanita-date" class="input-ctrl" value="1997-08-21" onchange="calcNikah()" />
+                <input type="date" id="nikah-wanita-date" class="input-ctrl" value="" onchange="calcNikah()" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="nikah-wanita-time">Jam Lahir</label>
-                <input type="time" id="nikah-wanita-time" class="input-ctrl" value="09:00" onchange="calcNikah()" />
+                <input type="time" id="nikah-wanita-time" class="input-ctrl" value="" onchange="calcNikah()" />
               </div>
             </div>
           </div>
@@ -2914,12 +2914,13 @@
       if (!mSel || !ySel) return;
 
       const now = new Date();
-      mSel.innerHTML = BULAN_INDO.map((b, idx) => `<option value="${idx + 1}" ${idx === now.getMonth() ? 'selected' : ''}>${b}</option>`).join('');
+      mSel.innerHTML = `<option value="" selected>-- Pilih Bulan --</option>` +
+        BULAN_INDO.map((b, idx) => `<option value="${idx + 1}">${b}</option>`).join('');
 
       const curYear = now.getFullYear();
-      let yOpts = '';
+      let yOpts = `<option value="" selected>-- Pilih Tahun --</option>`;
       for (let y = curYear - 1; y <= curYear + 5; y++) {
-        yOpts += `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}</option>`;
+        yOpts += `<option value="${y}">${y}</option>`;
       }
       ySel.innerHTML = yOpts;
     }
@@ -2935,8 +2936,7 @@
       const targetMonth = Number(document.getElementById('nikah-target-month').value);
       const targetYear = Number(document.getElementById('nikah-target-year').value);
 
-      if (!priaDate || !wanitaDate) return;
-
+      if (!priaDate || !wanitaDate || !targetMonth || !targetYear) return;
       const priaEff = getEffectiveDayNumber(priaDate, priaTime, rule);
       const wanitaEff = getEffectiveDayNumber(wanitaDate, wanitaTime, rule);
       const jPria = calculateJavaneseDateFromDayNum(priaEff.dayNum);
