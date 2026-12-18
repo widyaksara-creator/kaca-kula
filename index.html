@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="Pétungan Jawa" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0f3d28" />
-  <meta name="description" content="Aplikasi Pétungan Jawa & Primbon Agung: Weton, Neptu, Wuku, Paringkelan, Pancasuda, Aksara Jawa KAJ I 2021, Pawiwahan, Haul, dan Katuranggan." />
-  <title>Pétungan Jawa &amp; Primbon Agung</title>
+  <meta name="description" content="Aplikasi Pétungan Jawa & Primbon Agung 100% Offline: Weton, Neptu, Wuku, Paringkelan, Pancasuda, Aksara Jawa KAJ I 2021, Pawiwahan, Haul, dan Katuranggan." />
+  <title>Pètung Jawa & Primbon</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f3d28'/%3E%3Crect x='10' y='10' width='160' height='160' rx='28' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23f3d36b' stroke-width='4'/%3E%3Cpolygon points='90,26 105,75 154,90 105,105 90,154 75,105 26,90 75,75' fill='%23d4af37'/%3E%3Ccircle cx='90' cy='90' r='14' fill='%237b241c' stroke='%23fdfbf5' stroke-width='3'/%3E%3C/svg%3E" />
   <style>
     /* ==========================================================================
@@ -97,49 +97,47 @@
       width: 54px;
       height: 54px;
       border-radius: 14px;
-      background: rgba(11, 46, 30, 0.65);
+      background: radial-gradient(circle, #1f5c3e 0%, #0b2e1e 100%);
       border: 2px solid var(--prada-gold-bright);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: inset 0 0 12px rgba(240, 207, 101, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
       color: var(--prada-gold-bright);
+      letter-spacing: 0.4px;
     }
 
     .brand-subtitle {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      color: #e4ede8;
-      opacity: 0.95;
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: #d7e8df;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .offline-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(11, 46, 30, 0.75);
+      background: rgba(11, 46, 30, 0.72);
       border: 1px solid var(--prada-gold);
       color: var(--prada-gold-bright);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .dot-live {
@@ -147,7 +145,34 @@
       height: 8px;
       border-radius: 50%;
       background: #4ade80;
-      box-shadow: 0 0 6px #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      flex-shrink: 0;
+    }
+
+    .device-switch {
+      display: inline-flex;
+      background: rgba(11, 46, 30, 0.78);
+      border: 1px solid var(--prada-gold);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .dev-btn {
+      background: transparent;
+      color: #d7e8df;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dev-btn.active {
+      background: var(--prada-gold-bright);
+      color: var(--keraton-green-deep);
     }
 
     .btn-download-app {
@@ -155,15 +180,15 @@
       color: var(--keraton-green-deep);
       border: 1px solid #fff3c4;
       border-radius: 999px;
-      padding: 8px 14px;
-      min-height: 38px;
+      padding: 7px 14px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
@@ -172,96 +197,16 @@
       transform: translateY(-1px);
     }
 
-    .btn-download-app:active {
-      transform: scale(0.98);
-    }
-
     /* ==========================================================================
-       PEMILIH MODE TAMPILAN PERANGKAT (AUTO / DESKTOP / HP)
-       ========================================================================== */
-    .device-switch {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(11, 46, 30, 0.78);
-      border: 1px solid var(--prada-gold);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .dev-btn {
-      background: transparent;
-      border: none;
-      color: #dce8e1;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .dev-btn.active {
-      background: linear-gradient(135deg, var(--prada-gold-bright), var(--prada-gold));
-      color: var(--keraton-green-deep);
-    }
-
-    /* Paksa Mode HP di Layar Desktop (Pratinjau / Pilihan Manual) */
-    body.view-mobile {
-      max-width: 440px;
-      margin: 0 auto;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
-      border-left: 1px solid var(--border-gold);
-      border-right: 1px solid var(--border-gold);
-      min-height: 100vh;
-    }
-
-    body.view-mobile .header-inner { padding: 12px 14px; gap: 10px; }
-    body.view-mobile .header-actions { width: 100%; justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(201, 162, 39, 0.25); }
-    body.view-mobile .nav-bar-wrap { display: none; }
-    body.view-mobile .mobile-bottom-nav {
-      display: flex;
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: rgba(11, 46, 30, 0.97);
-      border-top: 2px solid var(--prada-gold);
-      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
-      z-index: 60;
-      justify-content: space-around;
-      gap: 2px;
-    }
-    body.view-mobile .main-wrap { padding: 12px 12px 96px; }
-    body.view-mobile .grid-2,
-    body.view-mobile .grid-3,
-    body.view-mobile .grid-4,
-    body.view-mobile .katuranggan-layout { grid-template-columns: 1fr; gap: 10px; }
-    body.view-mobile .field-group,
-    body.view-mobile .input-ctrl { min-width: 0; max-width: 100%; width: 100%; }
-    body.view-mobile .action-bar-section { flex-direction: column; }
-    body.view-mobile .action-bar-section button { width: 100%; }
-    body.view-mobile .footer-note { padding-bottom: 96px; }
-
-    /* Paksa Mode Desktop di Layar HP */
-    body.view-desktop .nav-bar-wrap { display: block !important; }
-    body.view-desktop .mobile-bottom-nav { display: none !important; }
-    body.view-desktop .main-wrap { padding: 22px 16px 48px !important; }
-    body.view-desktop .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    body.view-desktop .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    body.view-desktop .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-
-    /* ==========================================================================
-       NAVIGASI TAB DESKTOP & BOTTOM BAR MOBILE
+       NAVIGASI DESKTOP & MOBILE
        ========================================================================== */
     .nav-bar-wrap {
       background: var(--keraton-green-deep);
-      border-bottom: 2px solid var(--border-gold);
+      border-bottom: 2px solid var(--prada-gold);
       position: sticky;
       top: 0;
       z-index: 40;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .nav-bar {
@@ -274,35 +219,28 @@
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 155px;
-      padding: 10px 14px;
+      background: rgba(255, 253, 247, 0.08);
+      color: #e6f1eb;
+      border: 1px solid rgba(201, 162, 39, 0.35);
       border-radius: 10px;
-      border: 1px solid rgba(201, 162, 39, 0.28);
-      background: rgba(255, 255, 255, 0.05);
-      color: #dce8e1;
+      padding: 9px 15px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
       white-space: nowrap;
+      transition: all 0.18s ease;
     }
 
     .tab-btn:hover {
-      background: rgba(201, 162, 39, 0.16);
-      color: #fff;
+      background: rgba(201, 162, 39, 0.2);
+      color: var(--prada-gold-bright);
     }
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--prada-gold-bright), var(--prada-gold));
       color: var(--keraton-green-deep);
-      border-color: #fff2c2;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      border-color: #fff3c4;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
     }
 
     .mobile-bottom-nav {
@@ -310,21 +248,21 @@
     }
 
     /* ==========================================================================
-       MAIN CONTAINER & CARDS
+       AREA KONTEN UTAMA & PANEL TAB
        ========================================================================== */
     .main-wrap {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 22px 16px 48px;
+      padding: 20px 18px 40px;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeSlide 0.22s ease;
     }
 
     .tab-panel.active {
       display: block;
+      animation: fadeSlide 0.25s ease;
     }
 
     @keyframes fadeSlide {
@@ -1128,9 +1066,10 @@
   <header class="keraton-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="emblem-box" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="28" stroke="#f0cf65" stroke-width="2.5" />
+        <div class="emblem-box" style="background:#fcf9f0; padding:4px; overflow:hidden;">
+          <img src="PRASAJA.png" alt="Logo Wong Sayuk" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" style="display:none;" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke="#c9a227" stroke-width="2.5" />
             <polygon points="32,6 39,25 58,32 39,39 32,58 25,39 6,32 25,25" fill="#c9a227" />
             <circle cx="32" cy="32" r="7" fill="#7c2418" stroke="#fcf9f0" stroke-width="2" />
           </svg>
